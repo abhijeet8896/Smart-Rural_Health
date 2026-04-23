@@ -1,4 +1,4 @@
-name: CI
+name: CI/CD Pipeline
 
 on:
   push:
@@ -7,36 +7,61 @@ on:
     branches: [ main ]
 
 jobs:
-  test:
+  build-test-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      # 1. Checkout Code
+      - name: Checkout code
+        uses: actions/checkout@v4
 
+      # 2. Setup Python
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
+      # 3. Install Dependencies
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
 
+      # 4. Check Imports
       - name: Check Python imports
         run: |
           python -c "from utils.model_utils import build_pipeline, load_latest_pipeline"
           python -c "from api.app import app"
 
+      # 5. Run Flask App & Test Health Endpoint
       - name: Smoke test - health endpoint
         run: |
-          python -m flask --app api/app.py run --port 5000 &
-          sleep 3
+          python -m flask --app api/app.py run --host=0.0.0.0 --port=5000 &
+          sleep 5
           curl -sf http://localhost:5000/health | python -c "import sys,json; d=json.load(sys.stdin); assert d['status']=='ok'"
           echo "Health check passed"
 
+      # 6. Test Features Endpoint
       - name: Smoke test - features endpoint
         run: |
           curl -sf http://localhost:5000/features/diabetes | python -c "import sys,json; d=json.load(sys.stdin); assert 'features' in d"
           echo "Features endpoint passed"
 
+      # 7. Build Docker Image
       - name: Build Docker image
-        run: docker build -t health-risk-predictor:ci .
+        run: |
+          docker build -t health-risk-predictor:ci .
+
+      # 8. Login to DockerHub
+      - name: Login to DockerHub
+        run: |
+          echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+
+      # 9. Tag Docker Image
+      - name: Tag Docker image
+        run: |
+          docker tag health-risk-predictor:ci ${{ secrets.DOCKER_USERNAME }}/health-risk-predictor:latest
+
+      # 10. Push Docker Image
+      - name: Push Docker image
+        run: |
+          docker push ${{ secrets.DOCKER_USERNAME }}/health-risk-predictor:latest
