@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Risk Predictor — MLOps</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body>
+
+  <div class="wrapper">
+
+    <!-- Header -->
+    <header>
+      <div class="header-badge">
+        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.5" />
+          <path d="M6 3v3l2 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        MLOps &middot; Experiment Tracking &middot; Model Versioning
+      </div>
+      <h1>Smart-Rural <em>Health Risk</em><br>Prediction System</h1>
+      <p class="subtitle">
+        Select a disease, enter clinical measurements, and get an
+        instant AI-powered risk assessment powered by trained
+        Random Forest models with full MLflow experiment tracking.
+      </p>
+    </header>
+
+    <!-- Step indicators -->
+    <div class="steps">
+      <div class="step active" id="step-1">
+        <div class="step-num" data-n="1"></div>
+        <span>Select Disease</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step" id="step-2">
+        <div class="step-num" data-n="2"></div>
+        <span>Enter Data</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step" id="step-3">
+        <div class="step-num" data-n="3"></div>
+        <span>View Result</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Disease selector -->
+    <div class="card" id="select-card">
+      <div class="card-title">Step 1 &mdash; Choose a disease to assess</div>
+      <div class="disease-grid">
+        <button class="disease-btn" data-disease="diabetes">
+          <span class="icon">&#x1F9B8;</span>
+          <span class="name">Diabetes</span>
+        </button>
+        <button class="disease-btn" data-disease="heart">
+          <span class="icon">&#x1FAC0;</span>
+          <span class="name">Heart Disease</span>
+        </button>
+        <button class="disease-btn" data-disease="kidney">
+          <span class="icon">&#x1F52C;</span>
+          <span class="name">Kidney Disease</span>
+        </button>
+        <button class="disease-btn" data-disease="liver">
+          <span class="icon">&#x1F9EA;</span>
+          <span class="name">Liver Disease</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2: Dynamic input form -->
+    <div class="card" id="form-card">
+      <div class="card-title">Step 2 &mdash; Enter clinical values</div>
+      <p class="form-disease-title" id="form-disease-title"></p>
+      <p class="form-disease-subtitle" id="form-disease-subtitle"></p>
+      <div class="error-banner" id="form-error"></div>
+      <div class="fields-grid" id="fields-grid"></div>
+      <button class="btn-predict" id="predict-btn">
+        <span class="spinner"></span>
+        <span class="btn-text">Run Prediction</span>
+      </button>
+    </div>
+
+    <!-- Step 3: Result -->
+    <div class="card" id="result-card">
+      <div class="card-title">Step 3 &mdash; Prediction result</div>
+      <div class="result-inner">
+        <p class="result-disease" id="result-disease-label"></p>
+        <div class="result-badge" id="result-badge"></div>
+        <p class="result-risk-label" id="result-risk-label"></p>
+        <div class="prob-section">
+          <div class="prob-label">
+            <span>Risk Probability</span>
+            <strong id="prob-value">&mdash;</strong>
+          </div>
+          <div class="prob-track">
+            <div class="prob-fill" id="prob-fill" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="result-meta">
+          <div class="meta-item">
+            <div class="key">Disease</div>
+            <div class="val" id="meta-disease">&mdash;</div>
+          </div>
+          <div class="meta-item">
+            <div class="key">Model Version</div>
+            <div class="val" id="meta-version">&mdash;</div>
+          </div>
+          <div class="meta-item">
+            <div class="key">Confidence</div>
+            <div class="val" id="meta-prob">&mdash;</div>
+          </div>
+        </div>
+        <button class="btn-reset" id="reset-btn">&larr; Start Over</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>
+        Health Risk Predictor &nbsp;&middot;&nbsp; MLOps Edition &nbsp;&middot;&nbsp;
+        RandomForest + sklearn Pipelines + MLflow &nbsp;&middot;&nbsp;
+        <a href="/health" target="_blank">/health</a> &nbsp;&middot;&nbsp;
+        <a href="/features/diabetes" target="_blank">/features</a>
+      </p>
+      <p style="margin-top:8px; color:#2a3441">
+        For demonstration purposes only &mdash; not a clinical diagnostic tool.
+      </p>
+    </footer>
+
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+
+</html>

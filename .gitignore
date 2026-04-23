@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Data (add your CSVs but don't commit sensitive patient data)
+data/*.csv
+
+# Trained models (re-generate via train_all.py)
+models/*.pkl
+
+# Logs
+logs/*.log
+
+# MLflow experiment store
+mlruns/
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+*.tar

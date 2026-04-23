@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data        # mount datasets
+      - ./models:/app/models    # persist trained models
+      - ./logs:/app/logs        # persist API logs
+      - ./mlruns:/app/mlruns    # persist MLflow runs
+    environment:
+      - FLASK_ENV=production
+
+  mlflow:
+    image: python:3.11-slim
+    working_dir: /app
+    command: >
+      bash -c "pip install mlflow -q && mlflow ui --host 0.0.0.0 --port 5001 --backend-store-uri /app/mlruns"
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./mlruns:/app/mlruns

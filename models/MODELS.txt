@@ -1,0 +1,19 @@
+# Models Directory — Versioned Pipelines
+#
+# Each training run saves a versioned sklearn Pipeline (scaler + classifier):
+#
+#   models/diabetes_model_v1.pkl   ← trained on diabetes_v1.csv
+#   models/diabetes_model_v2.pkl   ← trained on diabetes_v2.csv
+#   models/heart_model_v1.pkl
+#   models/kidney_model_v1.pkl
+#   models/liver_model_v1.pkl
+#
+# The API always loads the LATEST version automatically.
+# Each pipeline contains both the StandardScaler and the RandomForestClassifier,
+# so no separate scaler file is needed.
+#
+# To generate models, run:
+#   python train_all.py
+#
+# To retrain on a different dataset version:
+#   python train_all.py --data-version 2

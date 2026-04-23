@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check Python imports
+        run: |
+          python -c "from utils.model_utils import build_pipeline, load_latest_pipeline"
+          python -c "from api.app import app"
+
+      - name: Smoke test - health endpoint
+        run: |
+          python -m flask --app api/app.py run --port 5000 &
+          sleep 3
+          curl -sf http://localhost:5000/health | python -c "import sys,json; d=json.load(sys.stdin); assert d['status']=='ok'"
+          echo "Health check passed"
+
+      - name: Smoke test - features endpoint
+        run: |
+          curl -sf http://localhost:5000/features/diabetes | python -c "import sys,json; d=json.load(sys.stdin); assert 'features' in d"
+          echo "Features endpoint passed"
+
+      - name: Build Docker image
+        run: docker build -t health-risk-predictor:ci .

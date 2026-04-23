@@ -1,0 +1,24 @@
+# Data Directory — Dataset Versioning
+#
+# Files follow the naming pattern: <name>_v<version>.csv
+# Example:
+#   data/diabetes_v1.csv          ← original PIMA dataset
+#   data/diabetes_v2.csv          ← cleaned / augmented version
+#   data/heart_v1.csv
+#   data/heart_v2.csv
+#   data/kidney_disease_v1.csv
+#   data/indian_liver_patient_v1.csv
+#
+# Dataset sources (download from Kaggle and rename accordingly):
+#   diabetes               → https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database
+#   heart                  → https://www.kaggle.com/datasets/johnsmith88/heart-disease-dataset
+#   kidney_disease         → https://www.kaggle.com/datasets/mansoordaku/ckdisease
+#   indian_liver_patient   → https://www.kaggle.com/datasets/uciml/indian-liver-patient-records
+#
+# To simulate a second data version for testing:
+#   cp data/diabetes_v1.csv data/diabetes_v2.csv
+#
+# Then retrain with:
+#   python train_all.py --data-version 2
+#
+# MLflow will log the dataset path and version for every training run.
